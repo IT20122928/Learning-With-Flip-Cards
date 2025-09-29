@@ -1,0 +1,67 @@
+/* Kid friendly background */
+body {
+  background: linear-gradient(180deg, #fff7e5 0%, #ffffff 100%);
+}
+
+/* Flip structure: outer container + inner rotator */
+.flip-card {
+  position: relative;
+  height: 320px;
+  perspective: 1000px;      
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  transform-style: preserve-3d;
+  transition: transform 0.5s;
+}
+
+/* JS toggles this class on the inner element */
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-card .front,
+.flip-card .back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+
+  backface-visibility: hidden;         
+  -webkit-backface-visibility: hidden;  
+}
+
+.flip-card .back {
+  transform: rotateY(180deg);
+}
+
+/* Big letter styling */
+.kids-letter {
+  font-size: 6rem;
+  line-height: 1;
+  color: #2b2d42;
+}
+
+/* Public view tweaks */
+.public-view .flip-card {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.public-view .flip-card .front,
+.public-view .flip-card .back {
+  min-height: 360px;
+}
+.public-view #progress {
+  display: none;
+}
